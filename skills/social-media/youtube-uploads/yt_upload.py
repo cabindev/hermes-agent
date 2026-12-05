@@ -4,6 +4,7 @@
     python yt_upload.py --plan [N]        ดูว่า N คลิปถัดไปจะได้ชื่อ/คำอธิบาย/เพลย์ลิสต์อะไร (ไม่แตะ YouTube)
     python yt_upload.py --upload N        อัปโหลด N คลิปถัดไป: คลิปใหม่ 3 วันล่าสุดก่อน แล้วไล่คลิปเก่าจากเก่าไปใหม่
     python yt_upload.py --status          ลงไปแล้วกี่คลิป เหลือกี่คลิป
+    python yt_upload.py --upload 5 --fresh-only  ลงเฉพาะคลิปที่เพจเพิ่งโพสต์ (ใช้กับคำสั่งลงงานใหม่)
     python yt_upload.py --match-existing  จับคู่คลิปที่มีบนช่องอยู่แล้ว (คนอัปเอง) แล้วจดไว้กันลงซ้ำ
 
 คลิปทั้งหมดของเพจ (รวมคลิปใหม่ในอนาคต) คือคิว ไม่ต้องทำรายการเอง
@@ -270,6 +271,8 @@ def main():
     g.add_argument("--upload", type=int, metavar="N")
     g.add_argument("--status", action="store_true")
     g.add_argument("--match-existing", action="store_true")
+    ap.add_argument("--fresh-only", action="store_true",
+                    help="กับ --upload: ลงเฉพาะคลิปที่เพจเพิ่งโพสต์ (ไม่แตะคิวคลิปเก่า)")
     a = ap.parse_args()
 
     videos, page_token = page_videos()
@@ -322,6 +325,11 @@ def main():
             print()
         return
 
+    if a.fresh_only:
+        pending = [v for v in pending if fresh(v)]
+        if not pending:
+            print(f"ไม่มีคลิปใหม่ในรอบ {FRESH_DAYS} วันที่ยังไม่ได้ลง YouTube")
+            return
     if not pending:
         print("ลงครบทุกคลิปของเพจแล้ว")
         return

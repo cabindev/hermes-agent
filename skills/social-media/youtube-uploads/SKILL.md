@@ -1,7 +1,7 @@
 ---
 name: youtube-uploads
-description: "Mirror CivicSpace page videos to the YouTube channel."
-version: 1.0.0
+description: "Publish CivicSpace page posts to the web and YouTube."
+version: 1.1.0
 author: cabindev + Hermes Agent
 license: MIT
 platforms: [macos, linux]
@@ -25,6 +25,7 @@ metadata:
 
 - "YouTube ลงไปกี่คลิปแล้ว" / "เหลืออีกเท่าไหร่" → `--status`
 - "คลิปต่อไปที่จะขึ้น YouTube คืออะไร" → `--plan`
+- "ลงงานใหม่" / "เอาโพสต์ล่าสุดขึ้นเว็บกับ YouTube" → `publish_new.py` (คำสั่งเดียว ทั้งเว็บและ YouTube)
 - "ลงคลิปนี้ขึ้น YouTube ตอนนี้เลย" → `--upload 1` (คลิปใหม่ 3 วันล่าสุดอยู่หัวคิวอยู่แล้ว)
 - ข้อความเตือนจาก cron `yt-upload-daily` → ดู Pitfalls
 
@@ -48,6 +49,11 @@ python3 "$SCRIPT" --status            # ลงแล้ว/เหลือ + ค
 python3 "$SCRIPT" --plan 10           # ชื่อ/คำอธิบาย/เพลย์ลิสต์ของ 10 คลิปถัดไป (ไม่แตะ YouTube)
 python3 "$SCRIPT" --upload 6          # อัปโหลด 6 คลิปถัดไป — ปกติให้ cron ทำ
 python3 "$SCRIPT" --match-existing    # จับคู่คลิปที่คนอัปเองบนช่อง กันลงซ้ำ
+
+# คำสั่งเดียว ลงงานใหม่ทั้งเว็บและ YouTube (ไฟล์อยู่ข้าง yt_upload.py)
+python3 "$(dirname "$SCRIPT")/publish_new.py"              # โพสต์ 3 วันล่าสุด → เว็บ + คลิปใหม่ → YouTube
+python3 "$(dirname "$SCRIPT")/publish_new.py" --since 7d   # ย้อนไกลขึ้น (เว็บ)
+python3 "$(dirname "$SCRIPT")/publish_new.py" --dry-run    # ดูว่าจะเข้าเว็บกี่โพสต์
 ```
 
 ## Quick Reference
@@ -61,6 +67,7 @@ python3 "$SCRIPT" --match-existing    # จับคู่คลิปที่�
 | Shorts | คลิป **แนวตั้งหรือจัตุรัส** และยาว ≤ 180 วิ → เติม `#Shorts` · คลิปแนวนอนเป็นวิดีโอปกติเสมอ |
 | เพลย์ลิสต์ | `TOPICS` ใน `yt_upload.py` (คำสำคัญชุดเดียวกับหมวดบนเว็บ civicblogs + Sober) สร้างให้ถ้ายังไม่มี |
 | หมวดวิดีโอ | 29 Nonprofits & Activism · ภาษาไทย · ไม่ใช่เนื้อหาสำหรับเด็ก · สาธารณะ |
+| endpoint เว็บ | civicblogs `blog/import_api.py` · App Settings ของ `civicspace` (rg `civicspace_group`): `IMPORT_API_KEY`, `FACEBOOK_PAGE_ID`, `FACEBOOK_PAGE_TOKEN` · Hermes `.env`: `CIVICBLOGS_URL`, `CIVICBLOGS_IMPORT_KEY` |
 | โควตา | `videos.insert` 100 ครั้ง/วัน · อย่างอื่น 10,000 หน่วย/วัน (รีเซ็ตเที่ยงคืนเวลาแปซิฟิก) |
 
 ## Procedure
@@ -71,6 +78,14 @@ python3 "$SCRIPT" --match-existing    # จับคู่คลิปที่�
 
 ### ลงคลิปทันที
 คลิปที่เพจโพสต์ภายใน 3 วันอยู่หัวคิวอยู่แล้ว รัน `--upload 1` ได้เลย แล้วตอบด้วยลิงก์ `youtu.be/...`
+
+### ลงงานใหม่ (เว็บ + YouTube)
+1. รัน `publish_new.py` — เว็บ: เรียก `POST /api/v1/import/facebook/` ของ civicblogs (header `X-Import-Key`)
+   เซิร์ฟเวอร์เว็บรัน `import_facebook_posts --status published` เอง กันซ้ำด้วย source_id
+   YouTube: `--upload 5 --fresh-only` ลงเฉพาะคลิปที่เพจเพิ่งโพสต์ คิวคลิปเก่าเป็นของ cron
+2. ตอบด้วยสรุป: โพสต์ที่เข้าเว็บ (บรรทัด `+`) และลิงก์ YouTube
+3. โพสต์ที่จับหมวดไม่ได้จะเข้า "อื่นๆ" — บอกผู้ใช้ให้จัดใหม่ในแอดมิน
+4. IG ไม่อยู่ในคำสั่งนี้ (คัดเอง ดูสกิล instagram-reels)
 
 ### ทีมอัปคลิปเองบนช่อง
 รัน `--match-existing` เพื่อจับคู่กับคลิปเพจ (เทียบชื่อ ≥ 0.6) **อ่านผลทุกบรรทัด** — เวทีเสวนาชื่อคล้ายกัน
@@ -88,6 +103,9 @@ python3 "$SCRIPT" --match-existing    # จับคู่คลิปที่�
   ไม่ต้องแก้อะไร คลิปที่ยังไม่ลงจะค้างหัวคิว
 - **คลิปถูกลบจากเพจ** → จดเป็น `skipped` แล้วข้าม ไม่ค้างคิว
 - ชื่อคลิปห้ามมี `<` `>` (YouTube ปฏิเสธ) สคริปต์แทนด้วย `‹ ›` ให้แล้ว
+- **`publish_new.py` บอกว่าเว็บตอบ 404** = App Service ยังไม่มี `IMPORT_API_KEY` (endpoint ปิดตัวเองเมื่อไม่มีคีย์)
+  · 403 = คีย์ใน `.env` ของ Hermes (`CIVICBLOGS_IMPORT_KEY`) ไม่ตรงกับ App Settings ของเว็บ
+  · 502 + "ไม่พบ credential" = App Service ไม่มี `FACEBOOK_PAGE_ID` / `FACEBOOK_PAGE_TOKEN`
 - อย่าใส่ตัวเลข token/secret ในแชทหรือ log — `yt_auth.py` ไม่พิมพ์ค่าเหล่านี้
 
 ## Verification
