@@ -4,6 +4,7 @@
     python ig_reels.py --dry-run        ดูคิวที่ยังไม่ได้ลง (ไม่แตะ Instagram)
     python ig_reels.py --post 1         ลงคลิปถัดไปในคิว 1 คลิป
     python ig_reels.py --status         ดูว่าลงอะไรไปแล้วบ้าง
+    python ig_reels.py --insights       ยอดวิว/ไลก์/แชร์ ของ Reels ที่ลงแล้ว (JSON ให้ agent สรุป)
 
 คิวอยู่ใน queue.json ข้างสคริปต์นี้: รายการ {fb_video_id, title, caption} เรียงตามลำดับที่จะลง
 ที่ลงแล้วจดไว้ใน $HERMES_HOME/instagram_reels_posted.json (ค่าเริ่มต้น ~/.hermes) จึงรันซ้ำได้
@@ -17,7 +18,7 @@
   5. media_publish แล้วจดผลลงไฟล์ posted
 
 credential: FACEBOOK_SYSTEM_TOKEN (system user hermes-insights) จาก env หรือ .env ของ Hermes
-แลกเป็น page token ก่อนใช้ ต้องมีสิทธิ์ instagram_basic + instagram_content_publish
+แลกเป็น page token ก่อนใช้ ต้องมีสิทธิ์ instagram_basic + instagram_content_publish (+ instagram_manage_insights สำหรับ --insights)
 
 ใช้แค่ stdlib + คำสั่ง ffmpeg
 """
@@ -41,6 +42,8 @@ PAGE_ID = "728353493701593"
 TIMEOUT = 60
 POLL_EVERY = 10          # วินาที
 POLL_MAX = 60            # 60 x 10 วิ = รอสูงสุด 10 นาทีต่อคลิป
+# metric ที่ Reels ตอบจริงบน v21 (plays ถูกถอดแล้ว — ขอแล้วได้ error #100)
+INSIGHT_METRICS = "views,reach,likes,comments,shares,saved,total_interactions"
 
 HERE = Path(__file__).resolve().parent
 QUEUE = HERE / "queue.json"
@@ -187,11 +190,28 @@ def main():
     g.add_argument("--dry-run", action="store_true", help="แสดงคิวที่ยังไม่ได้ลง")
     g.add_argument("--post", type=int, metavar="N", help="ลง N คลิปถัดไป")
     g.add_argument("--status", action="store_true", help="แสดงที่ลงไปแล้ว")
+    g.add_argument("--insights", action="store_true", help="ยอดวิว/การมีส่วนร่วมของ Reels ที่ลงแล้ว (JSON)")
     a = ap.parse_args()
 
     queue = load_json(QUEUE, [])
     posted = load_json(POSTED, {})
     pending = [q for q in queue if q["fb_video_id"] not in posted]
+
+    if a.insights:
+        page_token, ig = tokens()
+        acct = call(ig, {"fields": "username,followers_count,media_count", "access_token": page_token})
+        rows = []
+        for q in queue:
+            p = posted.get(q["fb_video_id"])
+            if not p:
+                continue
+            ins = call(f"{p['ig_media_id']}/insights", {"metric": INSIGHT_METRICS,
+                                                        "access_token": page_token})
+            row = {"title": q["title"], "posted_at": p["posted_at"][:10], "permalink": p.get("permalink")}
+            row.update({d["name"]: d["values"][0]["value"] for d in ins.get("data", [])})
+            rows.append(row)
+        print(json.dumps({"account": acct, "reels": rows}, ensure_ascii=False, indent=2))
+        return
 
     if a.status:
         for q in queue:
