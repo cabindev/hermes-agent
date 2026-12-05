@@ -64,6 +64,7 @@ python3 "$(dirname "$SCRIPT")/publish_new.py" --dry-run    # ดูว่าจ�
 | ที่ลงแล้ว | `$HERMES_HOME/youtube_uploaded.json` `{fb_video_id: {youtube_id, ...}}` — VM: `/opt/data/…` |
 | งานรายวัน | VM cron `yt-upload-daily` · `0 3 * * *` UTC = **10:00 น.** · `--upload 6` · no-agent |
 | สคริปต์ที่ cron เรียก | `/opt/data/scripts/yt_upload_daily.py` |
+| ลงงานใหม่ทุกคืน | VM cron `publish-new-nightly` · `0 14 * * *` UTC = **21:00 น.** · `publish_new.py --quiet` ผ่าน `/opt/data/scripts/publish_new_nightly.py` · ไม่มีงานใหม่ = ไม่ส่งข้อความ |
 | Shorts | คลิป **แนวตั้งหรือจัตุรัส** และยาว ≤ 180 วิ → เติม `#Shorts` · คลิปแนวนอนเป็นวิดีโอปกติเสมอ |
 | เพลย์ลิสต์ | `TOPICS` ใน `yt_upload.py` (คำสำคัญชุดเดียวกับหมวดบนเว็บ civicblogs + Sober) สร้างให้ถ้ายังไม่มี |
 | หมวดวิดีโอ | 29 Nonprofits & Activism · ภาษาไทย · ไม่ใช่เนื้อหาสำหรับเด็ก · สาธารณะ |
@@ -86,6 +87,9 @@ python3 "$(dirname "$SCRIPT")/publish_new.py" --dry-run    # ดูว่าจ�
 2. ตอบด้วยสรุป: โพสต์ที่เข้าเว็บ (บรรทัด `+`) และลิงก์ YouTube
 3. โพสต์ที่จับหมวดไม่ได้จะเข้า "อื่นๆ" — บอกผู้ใช้ให้จัดใหม่ในแอดมิน
 4. IG ไม่อยู่ในคำสั่งนี้ (คัดเอง ดูสกิล instagram-reels)
+
+ทุกคืน 21:00 cron `publish-new-nightly` ทำขั้นนี้เอง ส่งข้อความเฉพาะคืนที่มีงานใหม่หรือมีปัญหา
+การตัดสินว่า "มีงานใหม่" ดูจากบรรทัด `+` ของฝั่งเว็บ และลิงก์ `youtu.be/` ของฝั่ง YouTube
 
 ### ทีมอัปคลิปเองบนช่อง
 รัน `--match-existing` เพื่อจับคู่กับคลิปเพจ (เทียบชื่อ ≥ 0.6) **อ่านผลทุกบรรทัด** — เวทีเสวนาชื่อคล้ายกัน

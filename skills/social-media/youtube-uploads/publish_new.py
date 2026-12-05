@@ -4,6 +4,7 @@
     python publish_new.py              โพสต์ 3 วันล่าสุดเข้าเว็บ แล้วลงคลิปใหม่ขึ้น YouTube
     python publish_new.py --since 7d   ย้อนไกลขึ้น (เว็บ) — YouTube ลงเฉพาะคลิปที่เพจเพิ่งโพสต์เสมอ
     python publish_new.py --dry-run    ดูว่าจะเข้าเว็บกี่โพสต์ (ไม่เขียนอะไร ไม่อัป YouTube)
+    python publish_new.py --quiet      ไม่พิมพ์อะไรเลยถ้าไม่มีงานใหม่และไม่มีอะไรพัง (ใช้กับ cron ทุกคืน)
 
 เว็บ: เรียก POST {CIVICBLOGS_URL}/api/v1/import/facebook/ ด้วย X-Import-Key = CIVICBLOGS_IMPORT_KEY
      เซิร์ฟเวอร์เว็บรัน import_facebook_posts เอง (กันซ้ำด้วย source_id) — Hermes ไม่ต้องมีรหัสฐานข้อมูล
@@ -66,15 +67,21 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--since", default="3d", help="ช่วงโพสต์ที่ดึงเข้าเว็บ เช่น 3d, 7d, 2026-12-01")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--quiet", action="store_true",
+                    help="ไม่พิมพ์อะไรถ้าไม่มีงานใหม่และไม่มีส่วนไหนพัง — cron no-agent ที่ stdout ว่างจะไม่ส่งข้อความ")
     a = ap.parse_args()
 
     ok_web, msg_web = web(a.since, a.dry_run)
+    ok_yt, msg_yt = (True, "") if a.dry_run else youtube()
+
+    new_web = "\n  +" in "\n" + msg_web or msg_web.lstrip().startswith("+")
+    new_yt = "youtu.be/" in msg_yt
+    if a.quiet and ok_web and ok_yt and not new_web and not new_yt:
+        return
+
     print(("🌐 เว็บ civicspace" + (" [ทดลอง]" if a.dry_run else "")) + ("" if ok_web else " ⚠️"))
     print(msg_web + "\n")
-
-    ok_yt = True
     if not a.dry_run:
-        ok_yt, msg_yt = youtube()
         print("▶️ YouTube @illutionstate" + ("" if ok_yt else " ⚠️"))
         print(msg_yt)
     sys.exit(0 if ok_web and ok_yt else 1)
