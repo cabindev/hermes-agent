@@ -9,26 +9,26 @@
   {
     "id": "surf",
     "date": "2026-12-10",
+    "slot": "morning",
     "image": "designs/2026-12-10_surf.jpg",
     "title": "SURF · เติม energy ให้เช้านี้",
-    "caption": "คลื่นลูกแรกตอนเช้า > ทุกอย่าง 🌊\nใครเคยลองเซิร์ฟครั้งแรกแล้วล้มกี่รอบ 555\n📍 Memories Surf House เขาหลัก พังงา\n\n#sober #choosesoberdomore #surfthailand #khaolak",
-    "slot": "morning"
+    "caption": "คลื่นลูกแรกตอนเช้า > ทุกอย่าง 🌊\nใครเคยลองเซิร์ฟครั้งแรกแล้วล้มกี่รอบ 555\n📍 Memories Surf House เขาหลัก พังงา\n\n#sober #choosesoberdomore #surfthailand #khaolak"
   },
   {
     "id": "cat-surf",
     "date": "2026-12-11",
+    "slot": "morning",
     "image": "designs/2026-12-11_cat-surf.jpg",
     "title": "CAT CREW · VITAMIN SEA",
-    "caption": "เติมวิตามินซี ให้ใจฟูทั้งวัน 🏄\n\n#sober #choosesoberdomore #catcrew",
-    "slot": "morning"
+    "caption": "เติมวิตามินซี ให้ใจฟูทั้งวัน 🏄\n\n#sober #choosesoberdomore #catcrew"
   },
   {
     "id": "pov-saturday",
     "date": "2026-12-12",
+    "slot": "morning",
     "image": "designs/2026-12-12_pov-saturday.jpg",
     "title": "POV: ตื่นมาเช้าวันเสาร์",
-    "caption": "ไม่แฮงก์ ไม่ต้องไล่เช็กสตอรี่ตัวเอง ทั้งวันเป็นของเรา ☀️\nแท็กเพื่อนที่ต้องการวันเสาร์แบบนี้\n\n#sober #choosesoberdomore",
-    "slot": "morning"
+    "caption": "ไม่แฮงก์ ไม่ต้องไล่เช็กสตอรี่ตัวเอง ทั้งวันเป็นของเรา ☀️\nแท็กเพื่อนที่ต้องการวันเสาร์แบบนี้\n\n#sober #choosesoberdomore"
   },
   {
     "id": "skate",
@@ -40,10 +40,17 @@
   {
     "id": "hike",
     "date": "2026-12-14",
+    "slot": "morning",
     "image": "designs/2026-12-14_hike.jpg",
     "title": "ออกไปหาความไม่เคยชิน",
-    "caption": "ให้ธรรมชาติเยียวยาทุกอย่าง 🌿\nทริปเดินป่าครั้งแรกของทุกคนคือที่ไหน\n\n#sober #choosesoberdomore #เดินป่า",
-    "slot": "morning"
+    "caption": "ให้ธรรมชาติเยียวยาทุกอย่าง 🌿\nทริปเดินป่าครั้งแรกของทุกคนคือที่ไหน\n\n#sober #choosesoberdomore #เดินป่า"
+  },
+  {
+    "id": "tee-fun",
+    "date": "2026-12-15",
+    "image": "designs/2026-12-15_tee-fun.jpg",
+    "title": "TEE · I'M NOT DRUNK. I'M JUST THIS FUN.",
+    "caption": "ความสนุกระดับนี้ ไม่ต้องพึ่งอะไรเลย 🕺\nแท็กเพื่อนที่เป็นแบบนี้\n\n#sober #choosesoberdomore"
   },
   {
     "id": "travel",
@@ -60,18 +67,18 @@
     "caption": "ชกให้สุด แล้วพักให้เต็มอิ่ม 🥊\n\n#sober #choosesoberdomore #มวยไทย"
   },
   {
-    "id": "cat-hike",
+    "id": "tee-shots",
     "date": "2026-12-18",
-    "image": "designs/2026-12-18_cat-hike.jpg",
-    "title": "CAT CREW · LOG OUT. GO OUT.",
-    "caption": "ปิดเน็ต เปิดทางเดินป่า 🥾\nถ้าต้องปิดมือถือ 1 วัน จะไปไหน\n\n#sober #choosesoberdomore #catcrew"
+    "image": "designs/2026-12-18_tee-shots.jpg",
+    "title": "TEE · MY ONLY SHOTS ARE ON CAMERA.",
+    "caption": "ช็อตเดียวที่ยอมกดทั้งคืน 📸\n\n#sober #choosesoberdomore #krabi"
   },
   {
-    "id": "move",
+    "id": "cat-hike",
     "date": "2026-12-19",
-    "image": "designs/2026-12-19_move.jpg",
-    "title": "MOVE",
-    "caption": "ไม่ต้องเก่ง แค่ได้ขยับ 🐕\nวันนี้ขยับอะไรไปบ้าง\n\n#sober #choosesoberdomore"
+    "image": "designs/2026-12-19_cat-hike.jpg",
+    "title": "CAT CREW · LOG OUT. GO OUT.",
+    "caption": "ปิดเน็ต เปิดทางเดินป่า 🥾\nถ้าต้องปิดมือถือ 1 วัน จะไปไหน\n\n#sober #choosesoberdomore #catcrew"
   },
   {
     "id": "sup",
@@ -81,25 +88,25 @@
     "caption": "ยืนพายกลางทะเล เงียบจนได้ยินเสียงตัวเอง\nถ้าได้ลองสักครั้ง อยากไปตอนเช้าหรือตอนพระอาทิตย์ตก?\n📍 Freebird Paddle Co. ไร่เลย์ กระบี่\n\n#sober #choosesoberdomore #sup #railay"
   },
   {
-    "id": "cat-skate",
+    "id": "tee-remember",
     "date": "2026-12-21",
-    "image": "designs/2026-12-21_cat-skate.jpg",
+    "image": "designs/2026-12-21_tee-remember.jpg",
+    "title": "TEE · I REMEMBER EVERYTHING. SORRY.",
+    "caption": "เพื่อนเล่าเรื่องเมื่อคืนผิด เราแก้ให้ได้ทุกฉาก 😌\n\n#sober #choosesoberdomore"
+  },
+  {
+    "id": "move",
+    "date": "2026-12-22",
+    "image": "designs/2026-12-22_move.jpg",
+    "title": "MOVE",
+    "caption": "ไม่ต้องเก่ง แค่ได้ขยับ 🐕\nวันนี้ขยับอะไรไปบ้าง\n\n#sober #choosesoberdomore"
+  },
+  {
+    "id": "cat-skate",
+    "date": "2026-12-23",
+    "image": "designs/2026-12-23_cat-skate.jpg",
     "title": "CAT CREW · FALL. RISE. REPEAT.",
     "caption": "ล้ม 7 ครั้ง ลุก 8 ครั้ง\nล้มกี่ทีก็ไม่เป็นไร ขอแค่ลุกขึ้นใหม่ทุกครั้ง 🛹\n\n#sober #choosesoberdomore #catcrew"
-  },
-  {
-    "id": "rest",
-    "date": "2026-12-22",
-    "image": "designs/2026-12-22_rest.jpg",
-    "title": "STAY COOL.",
-    "caption": "เท่แบบไม่ต้องพยายาม 😎\n\n#sober #choosesoberdomore"
-  },
-  {
-    "id": "cat-climb",
-    "date": "2026-12-23",
-    "image": "designs/2026-12-23_cat-climb.jpg",
-    "title": "CAT CREW · NATURAL HIGH",
-    "caption": "เพิ่มพื้นที่ประสบการณ์ให้ตัวเอง 🧗\n\n#sober #choosesoberdomore #catcrew"
   },
   {
     "id": "tee-xmas",
@@ -111,46 +118,39 @@
   {
     "id": "tee-xmas-morning",
     "date": "2026-12-25",
+    "slot": "morning",
     "image": "designs/2026-12-25_tee-xmas-morning.jpg",
     "title": "TEE · MERRY CHRISTMAS. I REMEMBER ALL OF IT.",
-    "caption": "Merry Christmas 🎁\nเช้าวันคริสต์มาสที่จำได้ทุกอย่าง ไม่ต้องไล่ดูรูปในมือถือว่าเมื่อคืนเกิดอะไรขึ้น\n\n#sober #choosesoberdomore #merrychristmas",
-    "slot": "morning"
+    "caption": "Merry Christmas 🎁\nเช้าวันคริสต์มาสที่จำได้ทุกอย่าง ไม่ต้องไล่ดูรูปในมือถือว่าเมื่อคืนเกิดอะไรขึ้น\n\n#sober #choosesoberdomore #merrychristmas"
   },
   {
-    "id": "tee-fun",
+    "id": "cat-climb",
     "date": "2026-12-26",
-    "image": "designs/2026-12-26_tee-fun.jpg",
-    "title": "TEE · I'M NOT DRUNK. I'M JUST THIS FUN.",
-    "caption": "ความสนุกระดับนี้ ไม่ต้องพึ่งอะไรเลย 🕺\nแท็กเพื่อนที่เป็นแบบนี้\n\n#sober #choosesoberdomore"
-  },
-  {
-    "id": "tee-shots",
-    "date": "2026-12-27",
-    "image": "designs/2026-12-27_tee-shots.jpg",
-    "title": "TEE · MY ONLY SHOTS ARE ON CAMERA.",
-    "caption": "ช็อตเดียวที่ยอมกดทั้งคืน 📸\n\n#sober #choosesoberdomore #krabi"
-  },
-  {
-    "id": "tee-remember",
-    "date": "2026-12-28",
-    "image": "designs/2026-12-28_tee-remember.jpg",
-    "title": "TEE · I REMEMBER EVERYTHING. SORRY.",
-    "caption": "เพื่อนเล่าเรื่องเมื่อคืนผิด เราแก้ให้ได้ทุกฉาก 😌\n\n#sober #choosesoberdomore"
+    "image": "designs/2026-12-26_cat-climb.jpg",
+    "title": "CAT CREW · NATURAL HIGH",
+    "caption": "เพิ่มพื้นที่ประสบการณ์ให้ตัวเอง 🧗\n\n#sober #choosesoberdomore #catcrew"
   },
   {
     "id": "tee-vibes",
-    "date": "2026-12-29",
-    "image": "designs/2026-12-29_tee-vibes.jpg",
+    "date": "2026-12-27",
+    "image": "designs/2026-12-27_tee-vibes.jpg",
     "title": "TEE · I CAME FOR THE VIBES, NOT THE DRINKS.",
     "caption": "มาเพราะเพลง อยู่เพราะเพื่อน 🎶\nช่วงนี้ใครไปเฟสไหนบ้าง\n\n#sober #choosesoberdomore #musicfestival"
   },
   {
+    "id": "rest",
+    "date": "2026-12-28",
+    "image": "designs/2026-12-28_rest.jpg",
+    "title": "STAY COOL.",
+    "caption": "เท่แบบไม่ต้องพยายาม 😎\n\n#sober #choosesoberdomore"
+  },
+  {
     "id": "tee-not-boring",
     "date": "2026-12-30",
+    "slot": "morning",
     "image": "designs/2026-12-30_tee-not-boring.jpg",
     "title": "TEE · SOBER. NOT BORING.",
-    "caption": "sober ≠ น่าเบื่อ ☀️\nตื่นทันพระอาทิตย์ขึ้นด้วย\n\n#sober #choosesoberdomore #เชียงใหม่",
-    "slot": "morning"
+    "caption": "sober ≠ น่าเบื่อ ☀️\nตื่นทันพระอาทิตย์ขึ้นด้วย\n\n#sober #choosesoberdomore #เชียงใหม่"
   },
   {
     "id": "tee-new-year",
