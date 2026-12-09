@@ -7,7 +7,7 @@
     python ig_posts.py --post-id ID      ลงชิ้นที่ระบุทันที (ข้ามวันที่)
     python ig_posts.py --insights        ยอด reach/likes/saves/shares ของชิ้นที่ลงแล้ว (JSON)
 
-queue.json: รายการ {id, date "YYYY-MM-DD", image "images/x.jpg", title, caption}
+queue.json: รายการ {id, date "YYYY-MM-DD", image "designs/x.jpg", title, caption}
 Instagram ดึงภาพจาก URL สาธารณะเท่านั้น ภาพจึงอยู่ใน repo (fork สาธารณะ) แล้วอ้างผ่าน
 raw.githubusercontent.com — ภาพใหม่ต้อง push ขึ้น main ก่อนถึงวันลง
 ภาพต้องเป็น JPEG สัดส่วน 4:5 ถึง 1.91:1 (1080x1350 พอดี) — 3:4 (1080x1440) API ไม่รับ
