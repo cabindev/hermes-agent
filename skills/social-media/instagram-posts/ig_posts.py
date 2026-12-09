@@ -3,16 +3,18 @@
 
     python ig_posts.py --status          ปฏิทินทั้งหมด: ลงแล้ว (ลิงก์) / รอลง
     python ig_posts.py --dry-run         ชิ้นที่ยังไม่ลง พร้อมแคปชันเต็ม และเช็กว่า URL ภาพเปิดได้
-    python ig_posts.py --post-due        ลงชิ้นของวันนี้ (เวลาไทย) — สิ่งที่ cron เรียก
+    python ig_posts.py --post-due [--slot morning|evening]
+                                         ลงชิ้นของวันนี้ในรอบนั้น (เวลาไทย) — สิ่งที่ cron เรียก
     python ig_posts.py --post-id ID      ลงชิ้นที่ระบุทันที (ข้ามวันที่)
     python ig_posts.py --insights        ยอด reach/likes/saves/shares ของชิ้นที่ลงแล้ว (JSON)
 
-queue.json: รายการ {id, date "YYYY-MM-DD", image "designs/x.jpg", title, caption}
+queue.json: รายการ {id, date "YYYY-MM-DD", slot?, image "designs/x.jpg", title, caption}
+slot: "morning" (cron 07:30) สำหรับชิ้นที่เนื้อหาเป็นตอนเช้า ไม่ใส่ = "evening" (cron 17:30)
 Instagram ดึงภาพจาก URL สาธารณะเท่านั้น ภาพจึงอยู่ใน repo (fork สาธารณะ) แล้วอ้างผ่าน
 raw.githubusercontent.com — ภาพใหม่ต้อง push ขึ้น main ก่อนถึงวันลง
 ภาพต้องเป็น JPEG สัดส่วน 4:5 ถึง 1.91:1 (1080x1350 พอดี) — 3:4 (1080x1440) API ไม่รับ
 
---post-due เลือก: ชิ้นที่ date = วันนี้ ถ้าไม่มี → ชิ้นค้างที่เก่าที่สุด (date < วันนี้) ลงสูงสุด 1 ชิ้นต่อครั้ง
+--post-due เลือก: ชิ้นที่ date = วันนี้ และ slot ตรงกับรอบ ถ้าไม่มี → ชิ้นค้างที่เก่าที่สุด (date < วันนี้) ลงสูงสุด 1 ชิ้นต่อครั้ง
 วันพิเศษ (คริสต์มาส ปีใหม่) จึงลงตรงวันเสมอ แม้วันก่อนหน้าจะพลาด
 ที่ลงแล้วจดใน $HERMES_HOME/instagram_posts_posted.json จึงรันซ้ำได้ไม่ลงซ้ำ ไม่มีชิ้นให้ลง = ไม่พิมพ์อะไร
 
@@ -128,12 +130,14 @@ def today():
     return datetime.now(BKK).date().isoformat()
 
 
-def due_item(queue, posted):
+def due_item(queue, posted, slot="evening"):
     pending = [q for q in queue if q["id"] not in posted]
     t = today()
     for q in pending:
-        if q["date"] == t:
+        if q["date"] == t and q.get("slot", "evening") == slot:
             return q
+    if any(q["date"] == t for q in pending):
+        return None          # ชิ้นของวันนี้รอรอบของมันเอง ไม่ลงชิ้นค้างแทรก
     overdue = sorted((q for q in pending if q["date"] < t), key=lambda q: q["date"])
     return overdue[0] if overdue else None
 
@@ -182,6 +186,8 @@ def main():
     g.add_argument("--post-due", action="store_true")
     g.add_argument("--post-id", metavar="ID")
     g.add_argument("--insights", action="store_true")
+    ap.add_argument("--slot", choices=("morning", "evening"), default="evening",
+                    help="รอบของ --post-due (ค่าเริ่มต้น evening)")
     a = ap.parse_args()
 
     queue = load_json(QUEUE, [])
@@ -232,7 +238,7 @@ def main():
         publish(item, posted, *tokens())
         return
 
-    item = due_item(queue, posted)
+    item = due_item(queue, posted, a.slot)
     if item:
         publish(item, posted, *tokens())
 

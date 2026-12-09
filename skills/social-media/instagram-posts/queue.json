@@ -1,24 +1,34 @@
 [
   {
+    "id": "cat-guitar",
+    "date": "2026-12-09",
+    "image": "designs/2026-12-15_cat-guitar.jpg",
+    "title": "CAT CREW · START A BAND",
+    "caption": "ตั้งวงกับเพื่อน วงดนตรีนะ ไม่ใช่วงอื่น 🎸\nถ้าตั้งวงจริง แกเล่นตำแหน่งไหน\n\n#sober #choosesoberdomore #catcrew"
+  },
+  {
     "id": "surf",
     "date": "2026-12-10",
     "image": "designs/2026-12-10_surf.jpg",
     "title": "SURF · เติม energy ให้เช้านี้",
-    "caption": "คลื่นลูกแรกตอนเช้า > ทุกอย่าง 🌊\nใครเคยลองเซิร์ฟครั้งแรกแล้วล้มกี่รอบ 555\n📍 Memories Surf House เขาหลัก พังงา\n\n#sober #choosesoberdomore #surfthailand #khaolak"
+    "caption": "คลื่นลูกแรกตอนเช้า > ทุกอย่าง 🌊\nใครเคยลองเซิร์ฟครั้งแรกแล้วล้มกี่รอบ 555\n📍 Memories Surf House เขาหลัก พังงา\n\n#sober #choosesoberdomore #surfthailand #khaolak",
+    "slot": "morning"
   },
   {
     "id": "cat-surf",
     "date": "2026-12-11",
     "image": "designs/2026-12-11_cat-surf.jpg",
     "title": "CAT CREW · VITAMIN SEA",
-    "caption": "เติมวิตามินซี ให้ใจฟูทั้งวัน 🏄\n\n#sober #choosesoberdomore #catcrew"
+    "caption": "เติมวิตามินซี ให้ใจฟูทั้งวัน 🏄\n\n#sober #choosesoberdomore #catcrew",
+    "slot": "morning"
   },
   {
     "id": "pov-saturday",
     "date": "2026-12-12",
     "image": "designs/2026-12-12_pov-saturday.jpg",
     "title": "POV: ตื่นมาเช้าวันเสาร์",
-    "caption": "ไม่แฮงก์ ไม่ต้องไล่เช็กสตอรี่ตัวเอง ทั้งวันเป็นของเรา ☀️\nแท็กเพื่อนที่ต้องการวันเสาร์แบบนี้\n\n#sober #choosesoberdomore"
+    "caption": "ไม่แฮงก์ ไม่ต้องไล่เช็กสตอรี่ตัวเอง ทั้งวันเป็นของเรา ☀️\nแท็กเพื่อนที่ต้องการวันเสาร์แบบนี้\n\n#sober #choosesoberdomore",
+    "slot": "morning"
   },
   {
     "id": "skate",
@@ -32,14 +42,8 @@
     "date": "2026-12-14",
     "image": "designs/2026-12-14_hike.jpg",
     "title": "ออกไปหาความไม่เคยชิน",
-    "caption": "ให้ธรรมชาติเยียวยาทุกอย่าง 🌿\nทริปเดินป่าครั้งแรกของทุกคนคือที่ไหน\n\n#sober #choosesoberdomore #เดินป่า"
-  },
-  {
-    "id": "cat-guitar",
-    "date": "2026-12-15",
-    "image": "designs/2026-12-15_cat-guitar.jpg",
-    "title": "CAT CREW · START A BAND",
-    "caption": "ตั้งวงกับเพื่อน วงดนตรีนะ ไม่ใช่วงอื่น 🎸\nถ้าตั้งวงจริง แกเล่นตำแหน่งไหน\n\n#sober #choosesoberdomore #catcrew"
+    "caption": "ให้ธรรมชาติเยียวยาทุกอย่าง 🌿\nทริปเดินป่าครั้งแรกของทุกคนคือที่ไหน\n\n#sober #choosesoberdomore #เดินป่า",
+    "slot": "morning"
   },
   {
     "id": "travel",
@@ -109,7 +113,8 @@
     "date": "2026-12-25",
     "image": "designs/2026-12-25_tee-xmas-morning.jpg",
     "title": "TEE · MERRY CHRISTMAS. I REMEMBER ALL OF IT.",
-    "caption": "Merry Christmas 🎁\nเช้าวันคริสต์มาสที่จำได้ทุกอย่าง ไม่ต้องไล่ดูรูปในมือถือว่าเมื่อคืนเกิดอะไรขึ้น\n\n#sober #choosesoberdomore #merrychristmas"
+    "caption": "Merry Christmas 🎁\nเช้าวันคริสต์มาสที่จำได้ทุกอย่าง ไม่ต้องไล่ดูรูปในมือถือว่าเมื่อคืนเกิดอะไรขึ้น\n\n#sober #choosesoberdomore #merrychristmas",
+    "slot": "morning"
   },
   {
     "id": "tee-fun",
@@ -144,7 +149,8 @@
     "date": "2026-12-30",
     "image": "designs/2026-12-30_tee-not-boring.jpg",
     "title": "TEE · SOBER. NOT BORING.",
-    "caption": "sober ≠ น่าเบื่อ ☀️\nตื่นทันพระอาทิตย์ขึ้นด้วย\n\n#sober #choosesoberdomore #เชียงใหม่"
+    "caption": "sober ≠ น่าเบื่อ ☀️\nตื่นทันพระอาทิตย์ขึ้นด้วย\n\n#sober #choosesoberdomore #เชียงใหม่",
+    "slot": "morning"
   },
   {
     "id": "tee-new-year",

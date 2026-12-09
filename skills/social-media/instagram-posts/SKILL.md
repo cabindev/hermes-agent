@@ -17,7 +17,7 @@ metadata:
 # Instagram Posts Skill
 
 ลงภาพนิ่งชุด SOBER SPACE (โปสเตอร์ CAT CREW, ภาพกิจกรรม, เสื้อสกรีนคำคม) บน Instagram
-**@civicspace.th** วันละ 1 ชิ้น ช่วง 17:30 น. ตามปฏิทินใน `queue.json` และรายงานยอด
+**@civicspace.th** วันละ 1 ชิ้นตามปฏิทินใน `queue.json` (ชิ้นที่เนื้อหาเป็นตอนเช้าลง 07:30 น. ที่เหลือ 17:30 น.) และรายงานยอด
 แยกจากสกิล `instagram-reels` ที่ลงคลิปจากเพจตอน 19:00 — สกิลนี้ไม่ออกแบบภาพ ไม่ตอบ DM ไม่ยิงโฆษณา
 
 ## When to Use
@@ -44,7 +44,8 @@ SCRIPT=$(ls /opt/hermes/skills/social-media/instagram-posts/ig_posts.py \
 python3 "$SCRIPT" --status       # ปฏิทินทั้งหมด ลงแล้วมีลิงก์
 python3 "$SCRIPT" --dry-run      # ชิ้นที่รอลง + แคปชัน + เช็กว่าภาพเปิดได้
 python3 "$SCRIPT" --insights     # reach/likes/saved/shares ต่อชิ้น (JSON)
-python3 "$SCRIPT" --post-due     # ลงชิ้นของวันนี้ — ปกติปล่อยให้ cron ทำ
+python3 "$SCRIPT" --post-due --slot morning   # ลงชิ้นเช้าของวันนี้ — ปกติปล่อยให้ cron ทำ
+python3 "$SCRIPT" --post-due                  # รอบเย็น (slot ไม่ใส่ = evening)
 python3 "$SCRIPT" --post-id ID   # ลงชิ้นที่ระบุทันที (เฉพาะเมื่อผู้ใช้สั่ง)
 ```
 
@@ -56,6 +57,7 @@ python3 "$SCRIPT" --post-id ID   # ลงชิ้นที่ระบุทั
 | ภาพที่ลงจริง (JPEG 1080x1350) | `designs/<date>_<id>.jpg` ข้างสคริปต์ |
 | ที่ลงแล้ว (กันลงซ้ำ) | `$HERMES_HOME/instagram_posts_posted.json` — VM: `/opt/hermes-data/…` |
 | งานรายวัน | VM cron `ig-post-daily` · `30 10 * * *` UTC = **17:30 น.** · no-agent |
+| รอบเช้า | VM cron `ig-post-morning` · `30 0 * * *` UTC = **07:30 น.** · ชิ้นที่ `"slot": "morning"` |
 | สคริปต์ที่ cron เรียก | `/opt/data/scripts/ig_post_daily.py` → ผลเข้า Telegram |
 | ต้นฉบับดีไซน์ (PSD, 3:4) | `~/Creative Cloud Files/SOBER SPACE/IG/` และ `~/Documents/CivicSpace/SOBER SPACE IG/` บน Mac |
 
