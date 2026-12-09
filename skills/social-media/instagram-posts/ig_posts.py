@@ -8,7 +8,7 @@
     python ig_posts.py --post-id ID      ลงชิ้นที่ระบุทันที (ข้ามวันที่)
     python ig_posts.py --insights        ยอด reach/likes/saves/shares ของชิ้นที่ลงแล้ว (JSON)
 
-queue.json: รายการ {id, date "YYYY-MM-DD", slot?, image "designs/x.jpg", title, caption}
+queue.json: รายการ {id, date "YYYY-MM-DD", slot?, image "designs/x.jpg" | images [..คารูเซล..], title, caption}
 slot: "morning" (cron 07:30) สำหรับชิ้นที่เนื้อหาเป็นตอนเช้า ไม่ใส่ = "evening" (cron 17:30)
 Instagram ดึงภาพจาก URL สาธารณะเท่านั้น ภาพจึงอยู่ใน repo (fork สาธารณะ) แล้วอ้างผ่าน
 raw.githubusercontent.com — ภาพใหม่ต้อง push ขึ้น main ก่อนถึงวันลง
@@ -111,7 +111,7 @@ def tokens():
 
 
 def image_url(item):
-    return RAW_BASE + item["image"]
+    return RAW_BASE + (item.get("images") or [item["image"]])[0]
 
 
 def url_check(url):
@@ -142,14 +142,11 @@ def due_item(queue, posted, slot="evening"):
     return overdue[0] if overdue else None
 
 
-def post_one(item, page_token, ig):
-    url = image_url(item)
-    if url_check(url) == "missing":
-        raise SystemExit(f"ไม่มีภาพ หรือไม่ใช่ JPEG: {url} — push ภาพขึ้น main แล้วหรือยัง")
+def make_container(ig, params, page_token):
+    """สร้าง container แล้วรอจน FINISHED คืน id"""
     for attempt in range(3):          # Instagram ดึงภาพไม่สำเร็จบ้าง (รวมถึง GitHub ตอบ 429) — รอแล้วลองใหม่
         try:
-            c = call(f"{ig}/media", {"image_url": url, "caption": item["caption"],
-                                     "access_token": page_token}, method="POST")
+            c = call(f"{ig}/media", dict(params, access_token=page_token), method="POST")
             break
         except SystemExit:
             if attempt == 2:
@@ -159,12 +156,26 @@ def post_one(item, page_token, ig):
     for _ in range(30):
         st = call(cid, {"fields": "status_code,status", "access_token": page_token})
         if st.get("status_code") == "FINISHED":
-            break
+            return cid
         if st.get("status_code") in ("ERROR", "EXPIRED"):
             raise SystemExit(f"Instagram ประมวลผลภาพไม่ผ่าน: {st.get('status')}")
         time.sleep(5)
+    raise SystemExit("รอ container เกิน 150 วินาที — ลองรันใหม่ภายหลัง")
+
+
+def post_one(item, page_token, ig):
+    """ภาพเดี่ยว ("image") หรือคารูเซล ("images": 2–10 ภาพ ตามลำดับที่ปัด)"""
+    imgs = item.get("images") or [item["image"]]
+    urls = [RAW_BASE + i for i in imgs]
+    for url in urls:
+        if url_check(url) == "missing":
+            raise SystemExit(f"ไม่มีภาพ หรือไม่ใช่ JPEG: {url} — push ภาพขึ้น main แล้วหรือยัง")
+    if len(urls) == 1:
+        cid = make_container(ig, {"image_url": urls[0], "caption": item["caption"]}, page_token)
     else:
-        raise SystemExit("รอ container เกิน 150 วินาที — ลองรันใหม่ภายหลัง")
+        kids = [make_container(ig, {"image_url": u, "is_carousel_item": "true"}, page_token) for u in urls]
+        cid = make_container(ig, {"media_type": "CAROUSEL", "children": ",".join(kids),
+                                  "caption": item["caption"]}, page_token)
     m = call(f"{ig}/media_publish", {"creation_id": cid, "access_token": page_token}, method="POST")
     link = call(m["id"], {"fields": "permalink", "access_token": page_token}).get("permalink")
     return m["id"], link
