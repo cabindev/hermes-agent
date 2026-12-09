@@ -61,6 +61,7 @@ def hermes_home():
 
 
 POSTED = hermes_home() / "instagram_reels_posted.json"
+FAILED = hermes_home() / "instagram_reels_failed.json"   # fb_video_id → จำนวนครั้งที่ลงไม่ผ่าน
 
 
 def env(key):
@@ -210,7 +211,10 @@ def main():
 
     queue = load_json(QUEUE, [])
     posted = load_json(POSTED, {})
+    failed = load_json(FAILED, {})
     pending = [q for q in queue if q["fb_video_id"] not in posted]
+    # คลิปที่ Instagram ไม่รับ ไปต่อท้ายคิว ไม่ให้ขวางคลิปอื่นทุกวัน
+    pending.sort(key=lambda q: failed.get(q["fb_video_id"], 0))
 
     if a.insights:
         page_token, ig = tokens()
@@ -245,9 +249,24 @@ def main():
         print("คิวว่าง — ลงครบทุกคลิปแล้ว")
         return
     page_token, ig = tokens()
-    for q in pending[: a.post]:
+    done = tried = 0
+    for q in pending:
+        if done >= a.post:
+            break
         print(f"→ {q['title']}", flush=True)
-        media_id, link = post_one(q, page_token, ig)
+        try:
+            media_id, link = post_one(q, page_token, ig)
+        except SystemExit as e:
+            failed[q["fb_video_id"]] = failed.get(q["fb_video_id"], 0) + 1
+            FAILED.write_text(json.dumps(failed, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"   ข้ามไปก่อน: {e}\n   (เลื่อนไปท้ายคิว แล้วลงคลิปถัดไปแทน)", flush=True)
+            tried += 1
+            if tried >= 2 or q is pending[-1]:
+                raise SystemExit("ลงไม่สำเร็จ หยุดไว้ก่อน")
+            continue
+        done += 1
+        failed.pop(q["fb_video_id"], None)
+        FAILED.write_text(json.dumps(failed, ensure_ascii=False, indent=2), encoding="utf-8")
         posted[q["fb_video_id"]] = {"ig_media_id": media_id, "permalink": link,
                                     "posted_at": datetime.now(timezone.utc).isoformat()}
         save_posted(posted)

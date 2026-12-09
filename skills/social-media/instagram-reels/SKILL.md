@@ -97,6 +97,8 @@ python3 "$SCRIPT" --post 1      # ลงคลิปถัดไป — ปก�
   แบบ resumable (`rupload.facebook.com`) อย่าเปลี่ยนกลับไปใช้ `video_url`
 - **อัปโหลดไม่ผ่าน `ProcessingFailedError` (retriable false)** เกิดแบบสุ่มฝั่ง rupload: ไฟล์และแคปชัน
   เดียวกันล้มแล้วผ่านเมื่อลองใหม่ สคริปต์สร้าง container ใหม่แล้วลองซ้ำเอง 5 รอบ ไม่ต้องแปลงไฟล์
+  บางคลิป (เช่น Darecation 86 วิ 25MB) ล้มเกือบทุกรอบ: ถ้าครบ 5 รอบยังไม่ผ่าน สคริปต์เลื่อนคลิปนั้นไป
+  ท้ายคิว (นับไว้ใน `$HERMES_HOME/instagram_reels_failed.json`) แล้วลงคลิปถัดไปแทนในรอบเดียวกัน
 - **ไฟล์ posted แยกตามเครื่อง** — ถ้าลงจาก Mac ด้วย `--post` ต้องอัปเดต
   `/opt/hermes-data/instagram_reels_posted.json` บน VM ด้วย ไม่งั้น cron จะลงคลิปนั้นซ้ำ
   ปกติให้ cron บน VM เป็นตัวลงเพียงที่เดียว
