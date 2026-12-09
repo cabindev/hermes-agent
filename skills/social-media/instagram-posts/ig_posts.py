@@ -112,12 +112,16 @@ def image_url(item):
     return RAW_BASE + item["image"]
 
 
-def url_ok(url):
+def url_check(url):
+    """"ok" | "missing" (404 หรือไม่ใช่ JPEG — ลงไม่ได้แน่) | "unknown" (429/เน็ต — GitHub
+    จำกัดการเรียกจาก IP คลาวด์ร่วม แต่ Instagram ดึงจาก IP ของ Meta เอง จึงลองลงต่อได้)"""
     try:
         with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30) as r:
-            return r.status == 200 and r.headers.get("Content-Type", "").startswith("image/jpeg")
+            return "ok" if r.headers.get("Content-Type", "").startswith("image/jpeg") else "missing"
+    except urllib.error.HTTPError as e:
+        return "missing" if e.code == 404 else "unknown"
     except Exception:
-        return False
+        return "unknown"
 
 
 def today():
@@ -136,10 +140,17 @@ def due_item(queue, posted):
 
 def post_one(item, page_token, ig):
     url = image_url(item)
-    if not url_ok(url):
-        raise SystemExit(f"เปิดภาพไม่ได้ หรือไม่ใช่ JPEG: {url} — push ภาพขึ้น main แล้วหรือยัง")
-    c = call(f"{ig}/media", {"image_url": url, "caption": item["caption"], "access_token": page_token},
-             method="POST")
+    if url_check(url) == "missing":
+        raise SystemExit(f"ไม่มีภาพ หรือไม่ใช่ JPEG: {url} — push ภาพขึ้น main แล้วหรือยัง")
+    for attempt in range(3):          # Instagram ดึงภาพไม่สำเร็จบ้าง (รวมถึง GitHub ตอบ 429) — รอแล้วลองใหม่
+        try:
+            c = call(f"{ig}/media", {"image_url": url, "caption": item["caption"],
+                                     "access_token": page_token}, method="POST")
+            break
+        except SystemExit:
+            if attempt == 2:
+                raise
+            time.sleep(90)
     cid = c["id"]
     for _ in range(30):
         st = call(cid, {"fields": "status_code,status", "access_token": page_token})
@@ -186,7 +197,8 @@ def main():
         for q in queue:
             if q["id"] in posted:
                 continue
-            ok = "ภาพพร้อม" if url_ok(image_url(q)) else "⚠️ ยังเปิดภาพไม่ได้"
+            ok = {"ok": "ภาพพร้อม", "missing": "⚠️ ไม่มีภาพ",
+                  "unknown": "? เช็กไม่ได้ตอนนี้ (GitHub จำกัดการเรียก)"}[url_check(image_url(q))]
             print(f"{q['date']}  {q['title']}  [{q['id']}] {ok}")
             print("   " + q["caption"].replace("\n", "\n   ") + "\n")
         return
