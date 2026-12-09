@@ -141,6 +141,9 @@ def upload(container_uri, path, page_token):
     data = path.read_bytes()
     req = urllib.request.Request(container_uri, data=data, method="POST", headers={
         "Authorization": "OAuth " + page_token,
+        # ต้องระบุเอง: ไม่ใส่ urllib จะส่ง application/x-www-form-urlencoded แล้ว rupload
+        # พยายามอ่านไฟล์เป็นฟอร์ม → ProcessingFailedError กับบางคลิป (เจอ 8 ธ.ค. 2569)
+        "Content-Type": "application/octet-stream",
         "offset": "0",
         "file_size": str(len(data)),
     })
