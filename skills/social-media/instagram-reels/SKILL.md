@@ -95,8 +95,8 @@ python3 "$SCRIPT" --post 1      # ลงคลิปถัดไป — ปก�
 - **ไฟล์ดิบจากเพจโดน IG ปฏิเสธ (error `2207076`)** — เสียง HE-AAC 44.1kHz และไม่มี faststart
   ถ้าส่ง `video_url` ให้ IG ดึงเอง สคริปต์จึงแปลงเสียงเป็น AAC-LC 48kHz + faststart แล้วอัปโหลดตรง
   แบบ resumable (`rupload.facebook.com`) อย่าเปลี่ยนกลับไปใช้ `video_url`
-- **อัปโหลดไม่ผ่าน `ProcessingFailedError` (retriable false)** ไม่ได้เกิดจากคลิป: เคยเกิดเพราะ
-  ไม่ได้ส่ง `Content-Type: application/octet-stream` ไป rupload — ถ้าเห็นอีก ตรวจ header ก่อนแปลงไฟล์
+- **อัปโหลดไม่ผ่าน `ProcessingFailedError` (retriable false)** เกิดแบบสุ่มฝั่ง rupload: ไฟล์และแคปชัน
+  เดียวกันล้มแล้วผ่านเมื่อลองใหม่ สคริปต์สร้าง container ใหม่แล้วลองซ้ำเอง 5 รอบ ไม่ต้องแปลงไฟล์
 - **ไฟล์ posted แยกตามเครื่อง** — ถ้าลงจาก Mac ด้วย `--post` ต้องอัปเดต
   `/opt/hermes-data/instagram_reels_posted.json` บน VM ด้วย ไม่งั้น cron จะลงคลิปนั้นซ้ำ
   ปกติให้ cron บน VM เป็นตัวลงเพียงที่เดียว

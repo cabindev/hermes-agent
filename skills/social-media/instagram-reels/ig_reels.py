@@ -118,6 +118,9 @@ def tokens():
     return page["access_token"], ig
 
 
+UPLOAD_TRIES = 5
+
+
 def prepare_file(src_url, workdir):
     """โหลดไฟล์จากเพจแล้วจัดให้ตรงสเปก Reels
 
@@ -141,8 +144,7 @@ def upload(container_uri, path, page_token):
     data = path.read_bytes()
     req = urllib.request.Request(container_uri, data=data, method="POST", headers={
         "Authorization": "OAuth " + page_token,
-        # ต้องระบุเอง: ไม่ใส่ urllib จะส่ง application/x-www-form-urlencoded แล้ว rupload
-        # พยายามอ่านไฟล์เป็นฟอร์ม → ProcessingFailedError กับบางคลิป (เจอ 8 ธ.ค. 2569)
+        # ไม่ใส่ urllib จะติดป้าย application/x-www-form-urlencoded ให้ไฟล์วิดีโอ
         "Content-Type": "application/octet-stream",
         "offset": "0",
         "file_size": str(len(data)),
@@ -163,12 +165,22 @@ def post_one(item, page_token, ig):
 
     with tempfile.TemporaryDirectory() as tmp:
         path = prepare_file(src, Path(tmp))
-        c = call(f"{ig}/media", {"media_type": "REELS", "upload_type": "resumable",
-                                 "caption": item["caption"], "share_to_feed": "true",
-                                 "access_token": page_token}, method="POST")
-        cid = c["id"]
-        upload(c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v21.0/{cid}",
-               path, page_token)
+        # rupload ตอบ ProcessingFailedError แบบสุ่ม: ไฟล์และแคปชันเดียวกันล้ม 2 รอบแล้วผ่านรอบที่ 3
+        # (ทดสอบ 9 ธ.ค. 2569) container ที่ล้มใช้ต่อไม่ได้ จึงสร้างใหม่ทุกรอบ
+        for attempt in range(1, UPLOAD_TRIES + 1):
+            c = call(f"{ig}/media", {"media_type": "REELS", "upload_type": "resumable",
+                                     "caption": item["caption"], "share_to_feed": "true",
+                                     "access_token": page_token}, method="POST")
+            cid = c["id"]
+            try:
+                upload(c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v21.0/{cid}",
+                       path, page_token)
+                break
+            except SystemExit:
+                if attempt == UPLOAD_TRIES:
+                    raise
+                print(f"   อัปโหลดไม่ผ่าน (รอบ {attempt}/{UPLOAD_TRIES}) ลองใหม่", flush=True)
+                time.sleep(20)
     print(f"   container {cid} — อัปโหลดแล้ว รอ Instagram ประมวลผล", flush=True)
 
     for _ in range(POLL_MAX):
